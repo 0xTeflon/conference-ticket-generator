@@ -21,7 +21,7 @@
 
 .display-data .ticket-container {
   background-color: var(--neutral-900);
-  background-image: url("../../public/images/pattern-ticket.svg");
+  background-image: url("../images/pattern-ticket.svg");
   background-size: contain;
   background-repeat: no-repeat;
   aspect-ratio: 16 / 9;

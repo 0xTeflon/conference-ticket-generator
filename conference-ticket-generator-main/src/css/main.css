@@ -46,8 +46,8 @@ body {
   position: absolute;
   z-index: -1;
   height: 150px;
-  background: url("./public/images/pattern-squiggly-line-bottom-desktop.svg")
-    no-repeat center bottom;
+  background: url("./images/pattern-squiggly-line-bottom-desktop.svg") no-repeat
+    center bottom;
   background-size: contain;
 }
 
