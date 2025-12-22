@@ -1,57 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./public/assets/images/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap"
+      rel="stylesheet"
+    />
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Conference ticket generator</title>
+    <link rel="stylesheet" href="src/css/main.css" />
+    <link rel="stylesheet" href="src/css/ticket.css" />
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
-</head>
-<body>
+    <title>Frontend Mentor | Conference ticket generator</title>
+  </head>
+  <body>
+    <div class="image-container">
+      <div class="svg-image">
+        <img src="./public/images/pattern-lines.svg" alt="" />
+      </div>
+      <div class="svg-image">
+        <img src="./public/images/pattern-squiggly-line-top.svg" alt="" />
+      </div>
+      <div class="svg-image">
+        <img
+          src="./public/images/pattern-squiggly-line-bottom-desktop.svg"
+          alt=""
+        />
+      </div>
+      <div class="svg-image">
+        <img src="./public/images/pattern-circle.svg" alt="" />
+      </div>
+      <div class="svg-image">
+        <img src="./public/images/pattern-circle.svg" alt="" />
+      </div>
 
-  <!-- Form starts -->
+      <div class="content-container">
+        <div id="form-content" class="form-content">
+          <img class="logo" src="./public/images/logo-full.svg" alt="" />
 
-  Your Journey to Coding Conf 2025 Starts Here!
+          <div class="headings">
+            <h1>Your Jorney to Coding Conf 2025 Starts Here!</h1>
+            <p>Secure your spot at next year's biggest coding conference.</p>
+          </div>
 
-  Secure your spot at next year's biggest coding conference.
+          <form id="ticket-form">
+            <div class="form-item">
+              <label for="file-input">Upload Avatar</label>
+              <div id="drop-area" class="upload-box">
+                <input
+                  type="file"
+                  id="file-input"
+                  class="file-input"
+                  accept="image/png, image/jpeg"
+                />
+                <img
+                  id="uploaded-image"
+                  class="uploaded-image"
+                  src="./public/images/icon-upload.svg"
+                  alt=""
+                />
+                <div id="message-action" class="message-action">
+                  Drag and drop or click to upload
+                </div>
+                <div id="file-actions" class="file-actions">
+                  <button type="button" id="remove-image">Remove image</button>
+                  <button type="button" id="change-image">Change image</button>
+                </div>
+              </div>
+              <p id="upload-hint" class="upload-hint">
+                Upload your photo (JPG or PNG, max size: 500kb)
+              </p>
+            </div>
 
-  Upload Avatar
-  Drag and drop or click to upload
-  Upload your photo (JPG or PNG, max size: 500KB).
+            <div class="form-item">
+              <label for="full-name">Full Name</label>
+              <input type="text" id="full-name" class="required" />
+              <p class="text-hint">Please enter your full name.</p>
+            </div>
 
-  Full Name
+            <div class="form-item">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="example@email.com"
+                class="required"
+              />
+              <p class="text-hint">Please enter a valid email address.</p>
+            </div>
 
-  Email Address
-  example@email.com
+            <div class="form-item">
+              <label for="github">Github Username</label>
+              <input
+                type="text"
+                id="github"
+                name="github"
+                placeholder="@yourusername"
+                class="required"
+              />
+              <p class="text-hint">Please enter a valid username.</p>
+            </div>
 
-  GitHub Username
-  @yourusername
+            <button type="submit" id="generate-ticket" class="generate-ticket">
+              Generate My Ticket
+            </button>
+          </form>
+        </div>
 
-  Generate My Ticket
+        <div id="display-data" class="display-data" style="display: none">
+          <img class="logo" src="./public/images/logo-full.svg" alt="" />
 
-  <!-- Form ends -->
+          <div class="headings">
+            <h1>
+              Congrats, <span id="header-name" class="gradient-text"></span>!
+              Your Ticket is ready.
+            </h1>
+            <p>
+              We've emailed your ticket to
+              <span id="display-email" class="header-email"></span> and will
+              send updates in the run up to the event.
+            </p>
+          </div>
 
-  <!-- Generated tickets starts -->
+          <div class="ticket-container">
+            <div class="logo">
+              <img src="./public/images/logo-mark.svg" alt="" />
+              Coding Conf
+            </div>
 
-  Congrats, <!-- Full Name -->! Your ticket is ready.
+            <p class="date">Jan 31, 2025 / Austin, TX</p>
 
-  We've emailed your ticket to <!-- Email Address --> and will send updates in the run up to the event.
+            <div class="ticket-user">
+              <img id="display-image" src="" alt="" />
+              <div class="user-info">
+                <span id="display-name"></span>
+                <div class="github-username">
+                  <img src="./public/images/icon-github.svg" alt="" />
 
-  Coding Conf
-  Jan 31, 2025 / Austin, TX
+                  <span id="display-github"></span>
+                </div>
+              </div>
+            </div>
 
-  <!-- Generated tickets ends -->
-  
-  <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </div>
-</body>
+            <p class="ticket-number">#01609</p>
+          </div>
+
+          <script type="module" src="src/main.js"></script>
+        </div>
+      </div>
+    </div>
+  </body>
 </html>

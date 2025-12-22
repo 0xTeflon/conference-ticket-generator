@@ -1,0 +1,114 @@
+.display-data {
+  width: 90%;
+  max-width: 800px;
+  padding: 1rem;
+  margin: auto;
+  position: relative;
+  z-index: 20;
+}
+
+.display-data .logo {
+  margin: 0 auto 2rem auto;
+}
+
+.display-data .headings {
+  margin-bottom: 6rem;
+}
+
+.display-data .headings p {
+  padding: 0 7.5rem;
+}
+
+.display-data .ticket-container {
+  background-color: var(--neutral-900);
+  background-image: url("../../public/images/pattern-ticket.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  aspect-ratio: 16 / 9;
+  max-width: 500px;
+  padding: 1rem;
+  margin: auto;
+  position: relative;
+  border-radius: 0.5rem;
+}
+
+.display-data .ticket-container .logo {
+  margin-bottom: 0.5rem;
+  font-size: 2.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.display-data .ticket-container .date {
+  color: var(--neutral-300);
+  padding-left: 3.5rem;
+  margin-bottom: 2rem;
+}
+
+.display-data .ticket-container .ticket-user {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.display-data .ticket-container .ticket-user img {
+  width: 65px;
+  border-radius: 0.75rem;
+}
+
+.display-data .ticket-container .ticket-user #display-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.display-data .ticket-container .ticket-user .github-username {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.display-data .ticket-container .ticket-user .github-username img {
+  width: 20px;
+}
+
+.display-data .ticket-container .ticket-number {
+  color: var(--neutral-300);
+  font-size: 1.75rem;
+  position: absolute;
+  right: 5px;
+  top: 36%;
+  transform: rotate(90deg);
+}
+
+@media (max-width: 540px) {
+  .display-data {
+    padding: 0;
+  }
+  .display-data .headings p {
+    padding: 0;
+  }
+  .display-data .ticket-container .logo {
+    margin-bottom: 0;
+    font-size: 1.5rem;
+  }
+  .display-data .ticket-container .date {
+    margin-bottom: 2rem;
+  }
+  .display-data .ticket-container .ticket-user img {
+    width: 45px;
+  }
+  .display-data .ticket-container .ticket-user #display-name {
+    font-size: 1.25rem;
+  }
+  .display-data .ticket-container .ticket-number {
+    right: -8px;
+  }
+}
+
+@media (max-width: 400px) {
+  .form-content {
+    height: 620px;
+  }
+}

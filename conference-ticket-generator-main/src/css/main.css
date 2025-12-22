@@ -1,0 +1,277 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --neutral-0: hsl(0, 0%, 100%);
+  --neutral-300: hsl(252, 6%, 83%);
+  --neutral-500: hsl(245, 15%, 58%);
+  --neutral-700: hsl(245, 19%, 35%);
+  --neutral-900: hsl(247, 69%, 10%);
+
+  --orange-500: hsl(7, 88%, 67%);
+  --orange-700: hsl(7, 71%, 60%);
+
+  --gradient-text-start: hsl(7, 86%, 67%);
+  --gradient-text-end: hsl(0, 0%, 100%);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+body {
+  background-color: var(--neutral-900);
+  color: #fff;
+  min-height: 100%;
+  font-family: "Inconsolata", serif;
+}
+
+.image-container {
+  background: url(/images/background-desktop.png) no-repeat center center /
+    cover;
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow-y: auto;
+  display: flex;
+  place-content: center;
+}
+
+.svg-image {
+  position: absolute;
+  z-index: -1;
+  height: 150px;
+  background: url("./public/images/pattern-squiggly-line-bottom-desktop.svg")
+    no-repeat center bottom;
+  background-size: contain;
+}
+
+.svg-image:nth-child(1) {
+  width: 100%;
+}
+.svg-image:nth-child(1) img {
+  width: 100%;
+}
+.svg-image:nth-child(2) {
+  top: 100px;
+  right: 0;
+}
+.svg-image:nth-child(3) {
+  left: 0;
+  bottom: 0;
+}
+.svg-image:nth-child(4) {
+  top: -100px;
+  left: 100px;
+}
+.svg-image:nth-child(5) {
+  top: 50%;
+  right: 350px;
+}
+
+.headings {
+  text-align: center;
+}
+
+.headings h1 {
+  margin-bottom: 1.5rem;
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.headings p {
+  margin-bottom: 2rem;
+  font-size: 1.25rem;
+}
+
+.gradient-text {
+  background: var(--gradient-text-start);
+  background: linear-gradient(
+    to right,
+    var(--gradient-text-start) 10%,
+    var(--gradient-text-end) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-email {
+  color: var(--orange-500);
+}
+
+.form-content {
+  width: 90%;
+  max-width: 800px;
+  padding: 2rem;
+  margin: auto;
+  position: relative;
+  z-index: 20;
+}
+
+.form-content.hide {
+  display: none;
+}
+
+.form-content .logo {
+  margin: 0 auto 2rem auto;
+}
+
+.form-item {
+  margin-bottom: 1.5rem;
+}
+
+.form-item label {
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.form-item input {
+  background-color: hsla(245, 15%, 58%, 0.2);
+  backdrop-filter: blur(2px) saturate(180%);
+  -webkit-backdrop-filter: blur(2px) saturate(180%);
+  color: var(--neutral-0);
+  width: 100%;
+  padding: 1rem 0.5rem;
+  display: block;
+  border: 1px solid var(--neutral-300);
+  border-radius: 0.5rem;
+  transition: all 200ms ease;
+}
+
+.form-item input:hover {
+  background-color: hsla(246, 15%, 58%, 0.6);
+}
+
+.form-item input.error {
+  border: 1px solid var(--neutral-500);
+}
+
+.form-item .upload-hint {
+  color: var(--neutral-300);
+  font-size: 0.9rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.form-item .upload-hint.error {
+  color: var(--orange-500);
+}
+
+.form-item .text-hint {
+  color: var(--neutral-300);
+  font-size: 0.9rem;
+  display: none;
+  gap: 0.5rem;
+}
+
+.form-item .text-hint.error {
+  color: var(--orange-500);
+  display: flex;
+}
+
+.form-item .upload-box {
+  cursor: pointer;
+  background-color: hsla(245, 15%, 58%, 0.2);
+  backdrop-filter: blur(2px) saturate(180%);
+  -webkit-backdrop-filter: blur(2px) saturate(180%);
+  color: var(--neutral-300);
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  outline: 2px dashed var(--neutral-500);
+  border-radius: 0.35rem;
+  transition: all 200ms ease;
+}
+
+.form-item .upload-box:hover {
+  background-color: hsla(246, 15%, 58%, 0.6);
+}
+
+.form-item .upload-box .file-input {
+  display: none;
+}
+
+.form-item .upload-box .uploaded-image {
+  background-color: var(--neutral-700);
+  width: 50px;
+  height: 50px;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--neutral-500);
+  border-radius: 0.5rem;
+  display: grid;
+  place-content: center;
+}
+
+.form-item .upload-box .uploaded-image img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+}
+
+.form-item .upload-box .message-action.hide {
+  display: none;
+}
+
+.form-item .upload-box .file-actions {
+  display: none;
+}
+
+.form-item .upload-box .file-actions.show {
+  display: block;
+}
+
+.form-item .upload-box .file-actions button {
+  cursor: pointer;
+  background-color: var(--neutral-500);
+  color: var(--neutral-300);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.35rem;
+}
+
+form .generate-ticket {
+  cursor: pointer;
+  background-color: var(--orange-500);
+  padding: 1rem;
+  width: 100%;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border-radius: 0.75rem;
+  border: 0;
+  transition: all 200ms ease;
+}
+
+form .generate-ticket:hover {
+  background-color: var(--orange-700);
+}
+
+@media (max-width: 540px) {
+  .svg-image:nth-child(2) {
+    top: 50px;
+  }
+  .svg-image:nth-child(4) {
+    top: -80px;
+    left: -30px;
+  }
+  .headings h1 {
+    font-size: 2rem;
+  }
+  .image-container {
+    overflow-y: auto;
+  }
+  .form-content {
+    padding: 1rem 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .form-content {
+    height: 620px;
+  }
+}
